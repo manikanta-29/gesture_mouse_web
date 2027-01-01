@@ -2,6 +2,12 @@
 
 Control the mouse with webcam gestures and manage enrollment, locking and live preview from a local Flask dashboard.
 
+## Browser regression tests
+
+[Playwright tests](browser_ui.py) render the real HTML, JavaScript and CSS at 1440 × 900 and a touch-enabled 390 × 844 viewport. The status endpoint is simulated. Tests switch between login and enrolment, check the lock countdown and event list, and verify that idle mode leaves the video source unset. No webcam, mouse automation or real passphrases are involved.
+
+Run `python -m pip install playwright`, `python -m playwright install chromium` and `python browser_ui.py`. The smaller viewport exercises mobile web layout only.
+
 ## Windows setup
 
 Use 64-bit Python 3.12 and run these commands from the project folder in PowerShell.
