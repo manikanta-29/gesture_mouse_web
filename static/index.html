@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Gesture Mouse</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Secure Gesture Mouse</h1>
+  <span id="badge" class="badge off">connecting…</span>
+</header>
+
+<main>
+  <section class="card">
+    <div id="vwrap">
+      <img id="video" alt="Live camera preview">
+      <div id="vplaceholder">Camera is off</div>
+    </div>
+    <div id="meter-box" hidden>
+      <div class="row small"><span>Hand match</span><span id="meter-text"></span></div>
+      <div class="meter"><div id="meter-fill"></div><div class="limit"></div></div>
+      <p class="hint small">Bar left of the marker = recognised as the owner. Lower is closer.</p>
+    </div>
+  </section>
+
+  <section class="card" id="panel">
+    <!-- LOGIN -->
+    <div id="p-login" hidden>
+      <h2>Unlock</h2>
+      <p class="hint">Enter your passphrase to start the camera and the secure session.</p>
+      <input id="login-pass" type="password" placeholder="Passphrase" autocomplete="current-password">
+      <button id="btn-login" class="primary">Start</button>
+      <button id="btn-to-setup" class="link">Replace enrolled hand…</button>
+    </div>
+
+    <!-- SETUP -->
+    <div id="p-setup" hidden>
+      <h2>Enrol the owner</h2>
+      <p class="hint">Choose a passphrase, then show 5 hand poses and record a secret gesture sequence. No images are stored.</p>
+      <input id="old-pass" type="password" placeholder="Current passphrase (required to replace)" hidden>
+      <input id="new-pass" type="password" placeholder="New passphrase (min 8 characters)" autocomplete="new-password">
+      <input id="new-pass2" type="password" placeholder="Repeat new passphrase" autocomplete="new-password">
+      <button id="btn-enroll" class="primary">Begin enrolment</button>
+      <button id="btn-to-login" class="link" hidden>Back</button>
+    </div>
+
+    <!-- RUN -->
+    <div id="p-run" hidden>
+      <h2 id="run-title">LOCKED</h2>
+      <p id="run-msg" class="hint"></p>
+      <div id="run-dots" class="dots"></div>
+      <p id="run-gesture" class="small"></p>
+      <div class="row">
+        <button id="btn-lock">Lock now</button>
+        <button id="btn-pause">Pause</button>
+        <button id="btn-logout" class="danger">Log out &amp; camera off</button>
+      </div>
+    </div>
+
+    <!-- ENROLL -->
+    <div id="p-enroll" hidden>
+      <h2 id="en-title">Enrolment</h2>
+      <p id="en-msg" class="hint"></p>
+      <div class="bar"><div id="en-bar"></div></div>
+      <div id="en-dots" class="dots"></div>
+      <div class="row">
+        <button id="btn-capture" class="primary">Capture this pose</button>
+        <button id="btn-cancel">Cancel</button>
+      </div>
+    </div>
+
+    <p id="msg" class="error" role="alert"></p>
+  </section>
+
+  <section class="card wide">
+    <h2>Security events</h2>
+    <ul id="events"></ul>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
