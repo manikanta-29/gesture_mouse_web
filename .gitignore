@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env*
+*.enc
+*.joblib
+*.log
+data/
+models/
+logs/
+build/
+dist/
+.pytest_cache/

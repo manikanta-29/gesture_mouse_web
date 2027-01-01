@@ -1,0 +1,9 @@
+opencv-contrib-python>=4.9,<4.12
+mediapipe==0.10.14
+pyautogui
+numpy>=1.26,<2
+scikit-learn
+pandas
+joblib
+cryptography
+flask>=3,<4
